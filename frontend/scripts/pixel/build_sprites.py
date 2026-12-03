@@ -376,7 +376,8 @@ def bus():
                 d = math.hypot(x - wx, y - 27)
                 if d <= 6.2:
                     px(im, x, y, "k" if d > 4.5 else ("K" if d > 2.6 else ("g" if d > 1.2 else "G")))
-    return outline(im)
+    # ink outline, then a gold one: the bus is the home screen's Team button
+    return outline(outline(outline(im), "y"), "y")
 
 
 # ---------------------------------------------------------------- panel (126x40)
@@ -414,9 +415,8 @@ def panel():
     # scanline sheen
     for x in range(4, w - 4, 2):
         px(im, x, 3, "B")
-    label = "NEXT OPPONENT"
-    tx = w - 14 - text_width(label)  # right-aligned: the week counter sits on the left
-    text(im, label, tx, 5, "l")
+    # "WEEK n / m" and "NEXT OPPONENT" are rendered as text by OpponentPanel so
+    # they can share the row at any width; only the arrow is baked in.
     for i, row in enumerate(["..X..", "...X.", "XXXXX", "...X.", "..X.."]):
         for j, v in enumerate(row):
             if v == "X":
@@ -483,27 +483,36 @@ def logo():
 
 
 # ---------------------------------------------------------------- background (192x128)
-def background():
+def background(sky_layer=True, front_layer=True):
+    """Home backdrop. Drawn as two layers so landmarks can stand behind the skyline."""
     w, h = 192, 128
     im = canvas(w, h)
     sky = [(70, 150, 240), (86, 164, 246), (104, 178, 250), (124, 192, 252), (148, 206, 254)]
     horizon = 84
-    for y in range(horizon):
+    for y in range(horizon if sky_layer else 0):
         band = sky[min(len(sky) - 1, y * len(sky) // horizon)]
         for x in range(w):
             im.putpixel((x, y), (*band, 255))
     cloud = ["..wwww....", ".wwwwwww..", "wwwwwwwwww", ".WWWWWWWW."]
-    for cx, cy in ((14, 12), (70, 22), (130, 8), (168, 30), (40, 40), (104, 46)):
+    for cx, cy in () if not sky_layer else ((14, 12), (70, 22), (130, 8), (168, 30), (40, 40), (104, 46)):
         for j, row in enumerate(cloud):
             for i, v in enumerate(row):
                 if v != ".":
                     px(im, cx + i, cy + j, v)
+    if not front_layer:
+        return im
     # skyline
     import random
     rnd = random.Random(7)
+    # Hand-tuned heights for buildings that sit behind the home landmarks,
+    # keyed by building index (left to right). #14 is just left of the stadium.
+    height_overrides = {14: 10}
     x = 0
+    index = 0
     while x < w:
         bw_, bh = rnd.randint(4, 9), rnd.randint(4, 14)
+        bh = height_overrides.get(index, bh)
+        index += 1
         for yy in range(horizon - bh, horizon):
             for xx in range(x, min(w, x + bw_)):
                 im.putpixel((xx, yy), (78, 118, 176, 255))
@@ -626,8 +635,122 @@ def bus_interior():
     return im
 
 
+# ---------------------------------------------------------------- home landmarks
+def gold_outline(im):
+    """Ink outline then a 2px gold one: the home screen's 'you can tap this' cue."""
+    return outline(outline(outline(im), "y"), "y")
+
+
+HILL_SKIRT = 16  # grass that continues below the hill, down behind the skyline
+TROPHY_HILL_EXTRA = 16  # trophy hill continues behind the stadium's hill
+HILL_SHIFT = 4  # hills sit this far left of their landmark (canvas grows on the right)
+
+
+def on_hill(sprite, hill_h=9, sink=3, skirt=HILL_SKIRT, right_extra=0, shift=HILL_SHIFT, nudge=(0, 0)):
+    """Set an outlined landmark on a grassy hill so it reads as planted, not floating.
+    The hill runs `skirt` px further down so no sky shows beneath it; HomeScreen
+    offsets by the same amount, so the landmark's position doesn't change.
+    `right_extra` stretches the hill rightwards so it runs on behind a neighbour.
+    `shift` moves the hill left of the landmark: the landmark is pasted `shift` px
+    further right on a canvas that is `shift` px wider.
+    `nudge` (dx, dy) moves just the landmark on its hill; the hill stays put."""
+    w = sprite.width + 14 + right_extra
+    h = sprite.height + hill_h - sink
+    im = canvas(w + shift, h + skirt)
+    cx = (w - 1) / 2
+    top_y = {}
+    rnd = __import__("random").Random(sprite.width)
+    for x in range(w):
+        t = 1 - ((x - cx) / (w / 2)) ** 2
+        if t <= 0:
+            continue
+        top = h - max(1, round(hill_h * math.sqrt(t)))
+        top_y[x] = top
+        for y in range(top, h + skirt):
+            depth = y - top
+            c = (92, 190, 64) if depth == 1 else ((72, 170, 52) if depth < 4 else (52, 136, 40))
+            im.putpixel((x, y), (*c, 255))
+        im.putpixel((x, top), rgba("k"))
+    for x in range(2, w - 2, 1):                     # grass tufts and a few flowers
+        if x in top_y and rnd.random() < 0.18:
+            y = top_y[x] + rnd.randint(3, 6)
+            if y < h:
+                im.putpixel((x, y), (*((120, 210, 80) if rnd.random() < 0.8 else P["y"]), 255))
+    # landmark sits in the hill: its base sinks below the crest
+    dx, dy = nudge
+    im.paste(sprite, ((w - right_extra - sprite.width) // 2 + shift + dx, dy), sprite)
+    return im
+
+
+def landmark_stadium():
+    """Bowl stadium seen from a little above, with floodlights. Taps to Stadium."""
+    w, h = 52, 28
+    im = canvas(w, h)
+    cx, cy = 25.5, 15
+    import random
+    rnd = random.Random(3)
+    for y in range(h):
+        for x in range(w):
+            dx = (x - cx) / 22.0
+            if abs(dx) > 1:
+                continue
+            ox, oy = dx, (y - cy) / 7.0
+            ix, iy = (x - cx) / 16.5, (y - cy + 0.5) / 4.2
+            if ix * ix + iy * iy <= 1:                      # pitch
+                c = "f" if (x // 3) % 2 else "F"
+                if x in (int(cx), int(cx) + 1):
+                    c = "w"
+                im.putpixel((x, y), rgba(c))
+            elif ox * ox + oy * oy <= 1 and y <= cy:        # stands with crowd
+                crowd = rnd.random()
+                c = "g" if crowd > 0.45 else rnd.choice(["r", "b", "y", "w", "W"])
+                im.putpixel((x, y), rgba(c))
+            elif y >= cy and y <= cy + 10 + 2 * math.sqrt(max(0, 1 - dx * dx)):   # facade
+                c = "W" if y == int(cy) or y == int(cy) + 1 else "g"
+                if y >= cy + 4 and y <= cy + 8 and (x % 4) in (1, 2):
+                    c = "K"                                 # arches
+                im.putpixel((x, y), rgba(c))
+    for px_ in (1, 50):                                     # floodlight towers
+        for y in range(3, 18):
+            px(im, px_, y, "G")
+        for y in range(0, 3):
+            for dx in (-1, 0, 1):
+                px(im, px_ + dx, y, "o" if y < 2 else "W")
+    for x, flag in ((14, "r"), (25, "y"), (37, "b")):      # flags on the rim
+        for y in range(4, 8):
+            px(im, x, y, "W")
+        px(im, x + 1, 4, flag); px(im, x + 2, 4, flag); px(im, x + 1, 5, flag)
+    return gold_outline(im)
+
+
+def landmark_trophy():
+    """Giant trophy monument on a stone plinth. Taps to League."""
+    cup = trophy()                       # 14x13 grid from the icon set
+    w, h = 20, 13 + 12
+    im = canvas(w, h)
+    im.paste(cup, (3, 0), cup)
+    # plinth: capstone, brick body with a plaque, wide base step
+    rect(im, 4, 13, 15, 13, "W")
+    rect(im, 5, 14, 14, 21, "g")
+    for y in range(15, 22, 2):
+        for x in range(5 + (y // 2) % 2 * 2, 15, 4):
+            px(im, x, y, "G")
+    rect(im, 7, 16, 12, 18, "Y")
+    rect(im, 8, 17, 11, 17, "y")
+    rect(im, 2, 22, 17, 22, "W")
+    rect(im, 1, 23, 18, 24, "g")
+    return gold_outline(im)
+
+
 def main():
     print(f"writing to {OUT}")
+    # home-screen corner buttons: same gold "tap me" outline as the bus and landmarks
+    save(gold_outline(settings()), "settings_button", 8)
+    save(gold_outline(friends()), "friends_button", 8)
+    save(on_hill(landmark_stadium(), nudge=(-3, 2)), "landmark_stadium", 8)
+    save(on_hill(landmark_trophy(), hill_h=7, right_extra=TROPHY_HILL_EXTRA, nudge=(3, 2)), "landmark_trophy", 8)
+    save(background(front_layer=False), "background_sky", 6)
+    save(background(sky_layer=False), "background_front", 6)
     save(screen_tile(), "screen_tile", 4)
     row = bus_interior()
     strip = canvas(row.width, row.height * 14)  # tall enough to cover a phone screen
@@ -651,7 +774,6 @@ def main():
     save(panel(), "panel", 6)
     save(button(), "button", 6)
     save(logo(), "game_logo", 8)
-    save(background(), "background_day", 6)
 
 
 if __name__ == "__main__":

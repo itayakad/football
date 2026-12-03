@@ -19,7 +19,8 @@ export const OpponentPanel: React.FC<Props> = ({ week, totalWeeks, opponentName,
   <Pressable accessibilityRole="button" accessibilityLabel={`Next opponent ${opponentName}`} onPress={onPress} style={styles.panel}>
     <Image source={pixelAssets.panel} resizeMode="stretch" style={styles.panelArt} />
     <View style={styles.weekRow}>
-      <Text style={styles.week}>{`WEEK ${week} / ${totalWeeks}`}</Text>
+      <Text numberOfLines={1} style={styles.week}>{`WEEK ${week}/${totalWeeks}`}</Text>
+      <Text numberOfLines={1} style={styles.nextLabel}>NEXT OPPONENT</Text>
     </View>
     <View style={styles.details}>
       <Image source={pixelAssets.helmet} resizeMode="contain" style={styles.helmet} />
@@ -67,8 +68,12 @@ const styles = StyleSheet.create({
     width: '100%',
     height: '100%',
   },
-  weekRow: { position: 'absolute', left: '5.5%', top: '15%', right: '5%' },
-  week: { ...pixelTypography.body, fontSize: 9, color: '#48A5F5' },
+  weekRow: {
+    position: 'absolute', left: '5.5%', top: '13%', right: '14%',
+    flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 6,
+  },
+  week: { ...pixelTypography.body, fontSize: 8, color: '#48A5F5', flexShrink: 0 },
+  nextLabel: { ...pixelTypography.body, fontSize: 8, color: '#60A0FF', flexShrink: 1 },
   details: {
     position: 'absolute', left: '14%', right: '9%', top: '42%', bottom: '12%',
     flexDirection: 'row', alignItems: 'center', gap: 12,
