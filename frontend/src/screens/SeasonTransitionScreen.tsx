@@ -106,7 +106,7 @@ function SeedRow({ seed, isLast, isUser }: { seed: PlayoffSeed; isLast: boolean;
         <Text style={[styles.seedRankText, hasBye && { color: colors.accent.primary }]}>{seed.rank}</Text>
       </View>
       <View style={{ flex: 1 }}>
-        <Text style={[typography.body, isUser && { color: colors.accent.primary, fontWeight: '800' }]} numberOfLines={1}>
+        <Text style={[typography.body, isUser && { color: colors.accent.primary, }]} numberOfLines={1}>
           {seed.teamName}
         </Text>
         <Text style={typography.caption}>{seed.record}{hasBye ? ' / first-round bye' : ''}</Text>
@@ -152,8 +152,8 @@ const styles = StyleSheet.create({
   },
   dirBadgeText: {
     color: colors.bg.base,
-    fontSize: 12,
-    fontWeight: '800',
+    fontSize: 9,
+    fontFamily: 'PressStart2P',
     letterSpacing: 0.6,
   },
   bracketCard: {

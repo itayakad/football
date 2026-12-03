@@ -139,8 +139,8 @@ const styles = StyleSheet.create({
   },
   badgeText: {
     color:      colors.accent.primary,
-    fontSize:   13,
-    fontWeight: '800',
+    fontSize:   9,
+    fontFamily: 'PressStart2P',
     letterSpacing: 0.6,
   },
   awardMain: {
@@ -150,7 +150,6 @@ const styles = StyleSheet.create({
   },
   awardName: {
     ...typography.body,
-    fontWeight: '800',
   },
   muted: {
     color: colors.text.muted,

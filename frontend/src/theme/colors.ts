@@ -1,45 +1,49 @@
-// Dark matte palette — Sleeper / modern sportsbook aesthetic.
-// Layered dark grays for depth; one accent for actions, two semantic colors.
+// Retro pixel palette — matches the sprites in scripts/pixel/build_sprites.py.
+// Night-stadium navy surfaces, chunky dark ink borders, one bright blue accent.
 
 export const colors = {
   // Backgrounds (low → high elevation)
   bg: {
-    base:     '#0B0C0E',  // app background
-    elevated: '#15171A',  // card surface
-    surface:  '#1E2126',  // pressed states / inner cards
-    overlay:  'rgba(0,0,0,0.6)',
+    base:     '#0E1A33',  // app background
+    elevated: '#172B50',  // card surface
+    surface:  '#21396A',  // pressed states / inner cards
+    overlay:  'rgba(6,10,22,0.72)',
   },
 
   // Text
   text: {
-    primary:   '#F5F5F7',
-    secondary: '#9CA0A6',
-    muted:     '#5C6068',
-    inverse:   '#0B0C0E',
+    primary:   '#F6F6F0',
+    secondary: '#A9BBDC',
+    muted:     '#6C80A8',
+    inverse:   '#0E1A33',
   },
 
-  // Accent + semantic
-  // 2026-05-08: deepened from #4A8DFF — was pulling more attention than content.
   accent: {
-    primary: '#3D6FD9',  // deeper, slightly desaturated — feels premium, not loud
-    pressed: '#2F5BBA',
+    primary: '#2460D6',
+    pressed: '#163A94',
   },
-  success: '#2ECC71',
-  danger:  '#FF4D5C',
-  warn:    '#F39C12',
+  success: '#5CD65C',
+  danger:  '#FF5A52',
+  warn:    '#FCC424',
 
   // Team identity tags (offense / defense)
   identity: {
-    pass:   '#5BA8FF',
-    run:    '#E68E3C',
-    bal:    '#9CA0A6',
-    agg:    '#FF6B6B',
-    prv:    '#3FBC8C',
-    man:    '#14B8A6',
-    zone:   '#3B82F6',
+    pass:   '#60A0FF',
+    run:    '#F08A3C',
+    bal:    '#A9BBDC',
+    agg:    '#FF5A52',
+    prv:    '#48C870',
+    man:    '#2CC8B4',
+    zone:   '#3C82F6',
   },
 
-  // Lines + dividers (rarely used — prefer background contrast)
-  divider: 'rgba(255,255,255,0.06)',
-  border:  'rgba(255,255,255,0.08)',
+  divider: 'rgba(160,190,255,0.12)',
+  border:  'rgba(160,190,255,0.22)',
+
+  // Pixel frame tones: every panel gets a dark ink outline and a lit top edge.
+  pixel: {
+    ink:       '#060A16',
+    highlight: '#3C64B4',
+    shadow:    '#0A1226',
+  },
 };

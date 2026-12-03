@@ -8,13 +8,14 @@ interface Props {
   occupants: number;
 }
 
+// Matches the window cut-outs drawn in scripts/pixel/build_sprites.py (bus is 98x36).
 const WINDOW_POSITIONS = [
-  { left: '8%', top: '15%', width: '10.5%', height: '38%' },
-  { left: '20.5%', top: '15%', width: '10.5%', height: '38%' },
-  { left: '33%', top: '15%', width: '10.5%', height: '38%' },
-  { left: '45.5%', top: '15%', width: '10.5%', height: '38%' },
-  { left: '58%', top: '15%', width: '10.5%', height: '38%' },
-  { left: '70.5%', top: '15%', width: '8%', height: '38%' },
+  { left: '9.2%', top: '16.7%', width: '10.2%', height: '36.1%' },
+  { left: '21.4%', top: '16.7%', width: '10.2%', height: '36.1%' },
+  { left: '33.7%', top: '16.7%', width: '10.2%', height: '36.1%' },
+  { left: '45.9%', top: '16.7%', width: '10.2%', height: '36.1%' },
+  { left: '58.2%', top: '16.7%', width: '10.2%', height: '36.1%' },
+  { left: '70.4%', top: '16.7%', width: '7.1%', height: '36.1%' },
 ] as const;
 
 export const TeamBus: React.FC<Props> = ({ occupants }) => (
@@ -35,7 +36,7 @@ export const TeamBus: React.FC<Props> = ({ occupants }) => (
 const styles = StyleSheet.create({
   frame: {
     width: '100%',
-    aspectRatio: 1247 / 442,
+    aspectRatio: 98 / 36,
     alignSelf: 'center',
     position: 'relative',
     overflow: 'hidden',

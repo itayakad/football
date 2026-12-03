@@ -128,3 +128,6 @@ Icon
 # Prisma SQLite DBs
 *.db
 *.db-journal
+
+# Python bytecode (pixel sprite generator)
+__pycache__/

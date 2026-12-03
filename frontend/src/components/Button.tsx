@@ -1,6 +1,6 @@
 import React from 'react';
 import { Pressable, Text, StyleSheet, ViewStyle, ActivityIndicator } from 'react-native';
-import { colors, radius, spacing, typography } from '../theme';
+import { colors, pixelFrame, radius, spacing, typography } from '../theme';
 
 interface ButtonProps {
   label:    string;
@@ -28,7 +28,7 @@ export const Button: React.FC<ButtonProps> = ({
       ]}
     >
       {loading ? (
-        <ActivityIndicator color={isPrimary ? colors.text.inverse : colors.text.primary} />
+        <ActivityIndicator color={colors.text.primary} />
       ) : (
         <Text style={[styles.label, !isPrimary && { color: colors.text.primary }]}>
           {label}
@@ -45,14 +45,14 @@ const styles = StyleSheet.create({
     borderRadius:      radius.md,
     alignItems:        'center',
     justifyContent:    'center',
+    ...pixelFrame,
   },
-  primary:        { backgroundColor: colors.accent.primary },
+  primary:        { backgroundColor: colors.accent.primary, borderTopColor: '#60A0FF', borderLeftColor: '#60A0FF' },
   primaryPressed: { backgroundColor: colors.accent.pressed },
   ghost:          { backgroundColor: colors.bg.surface },
   ghostPressed:   { backgroundColor: colors.bg.elevated },
   label: {
     ...typography.heading,
-    color: colors.text.inverse,
-    fontWeight: '700',
+    color: colors.text.primary,
   },
 });

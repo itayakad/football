@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { ActivityIndicator, Modal, Pressable, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { RouteProp, useNavigation, useRoute } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { Ionicons } from '@expo/vector-icons';
+import { PixelIcon, PixelIconName } from '../components/pixel/PixelIcon';
 
 import { ScreenContainer } from '../components/ScreenContainer';
 import { ScreenHeader } from '../components/ScreenHeader';
@@ -15,7 +15,7 @@ import { DefensiveIdentity, MatchPreviewResponse, OffensiveIdentity, SchemeUnit,
 import { RootStackParamList } from '../navigation/types';
 import { teamArchetypeLabel } from '../utils/teamArchetype';
 
-type IoniconName = React.ComponentProps<typeof Ionicons>['name'];
+type IoniconName = PixelIconName;
 type Opponent = MatchPreviewResponse['opponent'];
 type OpponentPlayer = Opponent['topOffense'][number];
 type OpponentCoach = Opponent['coaches'][number];
@@ -75,18 +75,18 @@ export const MatchPreviewScreen: React.FC = () => {
         title={`${isHome ? 'vs' : '@'} ${opponent.name}`}
       />
 
-      <View style={styles.opponentCard}>
+      <ScrollView style={styles.opponentCard} contentContainerStyle={styles.opponentCardContent}>
         <View style={styles.opponentTopRow}>
           <View style={styles.opponentIdentityIcons}>
             <View style={styles.identityIconCircle}>
-              <Ionicons
+              <PixelIcon
                 name={offensiveIdentityIcon(opponent.identity.offense)}
                 size={14}
                 color={offensiveIdentityColor(opponent.identity.offense)}
               />
             </View>
             <View style={styles.identityIconCircle}>
-              <Ionicons
+              <PixelIcon
                 name={defensiveIdentityIcon(opponent.identity.defense)}
                 size={14}
                 color={defensiveIdentityColor(opponent.identity.defense)}
@@ -131,7 +131,7 @@ export const MatchPreviewScreen: React.FC = () => {
             {opponent.coaches.length === 0 && <EmptySlot />}
           </View>
         </View>
-      </View>
+      </ScrollView>
 
       <View style={styles.schemeBlock}>
         <SchemeDropdown
@@ -223,7 +223,7 @@ const SchemeDropdown: React.FC<{
           <Text style={styles.dropdownValue} numberOfLines={1}>
             {selected?.name ?? 'Select a scheme'}
           </Text>
-          <Ionicons name="chevron-down" size={18} color={colors.text.secondary} />
+          <PixelIcon name="chevron-down" size={18} color={colors.text.secondary} />
         </Pressable>
       </View>
 
@@ -255,7 +255,7 @@ const SchemeDropdown: React.FC<{
                     </Text>
                   </View>
                   {isSelected && (
-                    <Ionicons name="checkmark-circle" size={20} color={colors.accent.primary} />
+                    <PixelIcon name="checkmark-circle" size={20} color={colors.accent.primary} />
                   )}
                 </Pressable>
               );
@@ -324,10 +324,12 @@ const styles = StyleSheet.create({
     minHeight:       0,
     backgroundColor: colors.bg.elevated,
     borderRadius:    radius.lg,
-    padding:         spacing.md,
     borderWidth:     1,
     borderColor:     colors.border,
-    gap:             spacing.sm,
+  },
+  opponentCardContent: {
+    padding: spacing.md,
+    gap:     spacing.sm,
   },
   opponentTopRow: {
     flexDirection: 'row',
@@ -341,7 +343,7 @@ const styles = StyleSheet.create({
   identityIconCircle: {
     width:           24,
     height:          24,
-    borderRadius:    12,
+    borderRadius:    0,
     alignItems:      'center',
     justifyContent:  'center',
     backgroundColor: colors.bg.surface,
@@ -370,12 +372,14 @@ const styles = StyleSheet.create({
   },
   ratingLabel: {
     ...typography.label,
-    fontSize: 9,
+    fontSize: 7,
+    fontFamily: 'PressStart2P',
     color:    colors.text.muted,
   },
   ratingValue: {
     ...typography.heading,
-    fontSize: 16,
+    fontSize: 10,
+    fontFamily: 'PressStart2P',
     color:    colors.accent.primary,
   },
   unitBlock: {
@@ -396,7 +400,7 @@ const styles = StyleSheet.create({
   },
   chip: {
     flex:            1,
-    minHeight:       96,
+    minHeight:       80,
     borderRadius:    radius.md,
     padding:         spacing.sm,
     backgroundColor: colors.bg.surface,
@@ -413,18 +417,19 @@ const styles = StyleSheet.create({
   },
   chipPosition: {
     ...typography.label,
-    fontSize: 10,
+    fontSize: 8,
+    fontFamily: 'PressStart2P',
     color:    colors.text.secondary,
   },
   chipOverall: {
     color:      colors.accent.primary,
-    fontSize:   14,
-    fontWeight: '800',
+    fontSize:   9,
+    fontFamily: 'PressStart2P',
   },
   chipAvatar: {
     width:           32,
     height:          32,
-    borderRadius:    16,
+    borderRadius:    0,
     backgroundColor: colors.bg.elevated,
     alignItems:      'center',
     justifyContent:  'center',
@@ -433,13 +438,13 @@ const styles = StyleSheet.create({
   },
   chipAvatarText: {
     color:      colors.text.secondary,
-    fontSize:   11,
-    fontWeight: '800',
+    fontSize:   8,
+    fontFamily: 'PressStart2P',
   },
   chipName: {
     color:      colors.text.primary,
-    fontSize:   11,
-    fontWeight: '700',
+    fontSize:   8,
+    fontFamily: 'PressStart2P',
     width:      '100%',
     textAlign:  'center',
   },
@@ -474,7 +479,6 @@ const styles = StyleSheet.create({
   dropdownValue: {
     ...typography.body,
     flex:       1,
-    fontWeight: '700',
     color:      colors.text.primary,
   },
   modalBackdrop: {
@@ -514,7 +518,6 @@ const styles = StyleSheet.create({
   },
   modalOptionName: {
     ...typography.body,
-    fontWeight: '700',
     color:      colors.text.primary,
   },
   modalOptionNameSelected: {

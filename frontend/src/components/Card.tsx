@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, ViewStyle, StyleSheet, Pressable } from 'react-native';
-import { colors, radius, spacing } from '../theme';
+import { colors, pixelFrame, radius, spacing } from '../theme';
 
 interface CardProps {
   children: React.ReactNode;
@@ -43,12 +43,12 @@ const styles = StyleSheet.create({
   base: {
     backgroundColor: colors.bg.elevated,
     borderRadius:    radius.lg,
+    ...pixelFrame,
   },
   padded: {
     padding: spacing.lg,
   },
   raised: {
-    backgroundColor: colors.bg.elevated,
-    // subtle "lift" via inner contrast — no shadows, keeps the matte feel
+    backgroundColor: colors.bg.surface,
   },
 });

@@ -129,7 +129,6 @@ const styles = StyleSheet.create({
   },
   playerName: {
     ...typography.body,
-    fontWeight: '800',
   },
   story: {
     marginTop: spacing.md,
@@ -146,8 +145,8 @@ const styles = StyleSheet.create({
   },
   staffBadgeText: {
     color: colors.accent.primary,
-    fontSize: 14,
-    fontWeight: '800',
+    fontSize: 9,
+    fontFamily: 'PressStart2P',
   },
   staffSide: {
     width: 80,

@@ -84,21 +84,21 @@ export const PostgameScreen: React.FC = () => {
             <Text style={styles.qHeader}>Q2</Text>
             <Text style={styles.qHeader}>Q3</Text>
             <Text style={styles.qHeader}>Q4</Text>
-            <Text style={[styles.qHeader, { fontWeight: '700' }]}>T</Text>
+            <Text style={[styles.qHeader, { }]}>T</Text>
           </View>
           <View style={styles.quarterRow}>
             <Text style={[typography.body, { width: 80 }]} numberOfLines={1}>{result.homeTeamName}</Text>
             {result.quarterScores.map((q, i) => (
               <Text key={i} style={styles.qVal}>{q[0]}</Text>
             ))}
-            <Text style={[styles.qVal, { fontWeight: '700', color: colors.text.primary }]}>{result.homeScore}</Text>
+            <Text style={[styles.qVal, { color: colors.text.primary }]}>{result.homeScore}</Text>
           </View>
           <View style={styles.quarterRow}>
             <Text style={[typography.body, { width: 80 }]} numberOfLines={1}>{result.awayTeamName}</Text>
             {result.quarterScores.map((q, i) => (
               <Text key={i} style={styles.qVal}>{q[1]}</Text>
             ))}
-            <Text style={[styles.qVal, { fontWeight: '700', color: colors.text.primary }]}>{result.awayScore}</Text>
+            <Text style={[styles.qVal, { color: colors.text.primary }]}>{result.awayScore}</Text>
           </View>
         </View>
       </Card>

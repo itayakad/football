@@ -3,55 +3,61 @@ import { colors } from './colors';
 
 // Type scale — large, confident headings. Body is 15 for mobile readability.
 // Labels are uppercase tracking — used sparingly for category tags.
+// Every text style uses the bundled pixel font. Press Start 2P is very wide and
+// has a single weight, so sizes are small and no style sets fontWeight.
+const PIXEL = 'PressStart2P';
+
 export const typography = {
   display: {
-    fontSize:    36,
-    fontWeight:  '800',
-    color:       colors.text.primary,
-    letterSpacing: -0.5,
+    fontFamily: PIXEL,
+    fontSize:   20,
+    lineHeight: 28,
+    color:      colors.text.primary,
   } as TextStyle,
 
   title: {
-    fontSize:    24,
-    fontWeight:  '700',
-    color:       colors.text.primary,
-    letterSpacing: -0.3,
+    fontFamily: PIXEL,
+    fontSize:   15,
+    lineHeight: 22,
+    color:      colors.text.primary,
   } as TextStyle,
 
   heading: {
-    fontSize:    18,
-    fontWeight:  '600',
-    color:       colors.text.primary,
+    fontFamily: PIXEL,
+    fontSize:   11,
+    lineHeight: 17,
+    color:      colors.text.primary,
   } as TextStyle,
 
   body: {
-    fontSize: 15,
-    fontWeight: '400',
-    color: colors.text.primary,
-    lineHeight: 22,
+    fontFamily: PIXEL,
+    fontSize:   9,
+    lineHeight: 15,
+    color:      colors.text.primary,
   } as TextStyle,
 
   caption: {
-    fontSize: 13,
-    fontWeight: '400',
-    color: colors.text.secondary,
-    lineHeight: 18,
+    fontFamily: PIXEL,
+    fontSize:   8,
+    lineHeight: 13,
+    color:      colors.text.secondary,
   } as TextStyle,
 
   label: {
-    fontSize: 11,
-    fontWeight: '700',
-    color: colors.text.muted,
-    letterSpacing: 1.4,
+    fontFamily: PIXEL,
+    fontSize:   7,
+    lineHeight: 11,
+    color:      colors.text.muted,
+    letterSpacing: 0.5,
     textTransform: 'uppercase',
   } as TextStyle,
 
   // Score display — chunky, dominant numbers
   score: {
-    fontSize: 64,
-    fontWeight: '800',
-    color: colors.text.primary,
-    letterSpacing: -2,
+    fontFamily: PIXEL,
+    fontSize:   32,
+    lineHeight: 40,
+    color:      colors.text.primary,
   } as TextStyle,
 };
 

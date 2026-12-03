@@ -9,7 +9,7 @@ import {
 } from 'react-native';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { NavigationProp, useNavigation } from '@react-navigation/native';
-import { Ionicons } from '@expo/vector-icons';
+import { PixelIcon, PixelIconName } from '../components/pixel/PixelIcon';
 
 import { api } from '../api/client';
 import { DefensiveIdentity, OffensiveIdentity, PlayerFreeAgentResponse, RosterPlayer, RosterResponse } from '../api/types';
@@ -80,7 +80,7 @@ export const TeamScreen: React.FC = () => {
 
   if (!userTeamId || isLoading) {
     return (
-      <ScreenContainer>
+      <ScreenContainer backdrop="bus">
         <ActivityIndicator color={colors.accent.primary} style={{ marginTop: spacing.xxxl }} />
       </ScreenContainer>
     );
@@ -88,7 +88,7 @@ export const TeamScreen: React.FC = () => {
 
   if (error || !data) {
     return (
-      <ScreenContainer>
+      <ScreenContainer backdrop="bus">
         <Text style={typography.body}>Failed to load roster. Is the backend running?</Text>
       </ScreenContainer>
     );
@@ -133,7 +133,7 @@ export const TeamScreen: React.FC = () => {
   };
 
   return (
-    <ScreenContainer scroll={false} contentStyle={styles.screenContent}>
+    <ScreenContainer backdrop="bus" scroll={false} contentStyle={styles.screenContent}>
       <ScreenHeader
         label="Team Identity"
         title={teamArchetypeLabel(data.team.identity)}
@@ -420,7 +420,7 @@ function PlayerProfile({
                     onPress={() => setExpandedSubId(isExpanded ? null : subOpt.id)}
                   >
                     <View style={styles.fireCandidateAvatar}>
-                      <Ionicons
+                      <PixelIcon
                         name={schemeFitIcon(subOpt.schemeFit.label)}
                         size={20}
                         color={schemeFitColor(subOpt.schemeFit.label)}
@@ -469,7 +469,7 @@ function PlayerProfile({
                     onPress={() => setExpandedSubId(isExpanded ? null : freeAgent.id)}
                   >
                     <View style={styles.fireCandidateAvatar}>
-                      <Ionicons
+                      <PixelIcon
                         name={'person-add-outline'}
                         size={20}
                         color={colors.accent.primary}
@@ -522,7 +522,7 @@ function PlayerProfile({
             <View style={styles.playStyleRow}>
               <Text style={typography.body}>{player.archetype}</Text>
               <View style={styles.playStyleIconCircle}>
-                <Ionicons
+                <PixelIcon
                   name={schemeFitIcon(player.schemeFit.label)}
                   size={16}
                   color={schemeFitColor(player.schemeFit.label)}
@@ -638,7 +638,7 @@ function CoachProfile({ coach, onClose }: { coach: Coach | null; onClose: () => 
                     onPress={() => setExpandedCandidateId(isExpanded ? null : candidate.id)}
                   >
                     <View style={styles.fireCandidateAvatar}>
-                      <Ionicons
+                      <PixelIcon
                         name={coachPlayStyleIcon(candidate)}
                         size={20}
                         color={coachPlayStyleColor(candidate)}
@@ -692,7 +692,7 @@ function CoachProfile({ coach, onClose }: { coach: Coach | null; onClose: () => 
             <View style={styles.playStyleRow}>
               <Text style={typography.body}>{coach.archetype}</Text>
               <View style={styles.playStyleIconCircle}>
-                <Ionicons
+                <PixelIcon
                   name={coachPlayStyleIcon(coach)}
                   size={16}
                   color={coachPlayStyleColor(coach)}
@@ -867,7 +867,7 @@ function schemeFitIcon(fit: RosterPlayer['schemeFit']['label']): IoniconName {
   return 'trending-up-outline';
 }
 
-type IoniconName = React.ComponentProps<typeof Ionicons>['name'];
+type IoniconName = PixelIconName;
 
 function offensiveIdentityIcon(identity: OffensiveIdentity): IoniconName {
   const icons: Record<OffensiveIdentity, IoniconName> = {
@@ -967,7 +967,6 @@ const styles = StyleSheet.create({
   schemeButtonText: {
     ...typography.label,
     color: colors.text.primary,
-    fontWeight: '800',
   },
   philosophyGrid: {
     flexDirection: 'row',
@@ -990,7 +989,6 @@ const styles = StyleSheet.create({
   philosophyText: {
     ...typography.caption,
     color: colors.text.secondary,
-    fontWeight: '700',
   },
   philosophyTextActive: {
     color: colors.bg.base,
@@ -1128,17 +1126,18 @@ const styles = StyleSheet.create({
   slotLabel: {
     ...typography.label,
     color: colors.text.secondary,
-    fontSize: 10,
+    fontSize: 8,
+    fontFamily: 'PressStart2P',
   },
   cardOverall: {
     color: colors.accent.primary,
-    fontSize: 16,
-    fontWeight: '800',
+    fontSize: 10,
+    fontFamily: 'PressStart2P',
   },
   cardAvatar: {
     width: 38,
     height: 38,
-    borderRadius: 19,
+    borderRadius: 0,
     backgroundColor: colors.bg.surface,
     alignItems: 'center',
     justifyContent: 'center',
@@ -1147,19 +1146,20 @@ const styles = StyleSheet.create({
   },
   cardAvatarText: {
     color: colors.text.secondary,
-    fontSize: 12,
-    fontWeight: '800',
+    fontSize: 9,
+    fontFamily: 'PressStart2P',
   },
   cardName: {
     color: colors.text.primary,
-    fontSize: 12,
-    fontWeight: '800',
+    fontSize: 9,
+    fontFamily: 'PressStart2P',
     width: '100%',
     textAlign: 'center',
   },
   cardArchetype: {
     color: colors.text.secondary,
-    fontSize: 10,
+    fontSize: 8,
+    fontFamily: 'PressStart2P',
     width: '100%',
     textAlign: 'center',
   },
@@ -1193,7 +1193,6 @@ const styles = StyleSheet.create({
   buyButtonText: {
     ...typography.caption,
     color: colors.bg.elevated,
-    fontWeight: '700',
   },
   profileSection: {
     gap: spacing.sm,
@@ -1206,7 +1205,7 @@ const styles = StyleSheet.create({
   playStyleIconCircle: {
     width: 26,
     height: 26,
-    borderRadius: 13,
+    borderRadius: 0,
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: colors.bg.surface,
@@ -1215,7 +1214,6 @@ const styles = StyleSheet.create({
   },
   ratingLabelStrong: {
     color: colors.text.primary,
-    fontWeight: '800',
   },
   ratingTrackThick: {
     height: 10,
@@ -1225,7 +1223,6 @@ const styles = StyleSheet.create({
   },
   ratingValueStrong: {
     color: colors.text.primary,
-    fontWeight: '800',
   },
   fireCandidateCard: {
     backgroundColor: colors.bg.surface,
@@ -1270,7 +1267,7 @@ const styles = StyleSheet.create({
   fireExpandIcon: {
     width: 52,
     height: 52,
-    borderRadius: 26,
+    borderRadius: 0,
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: colors.bg.elevated,
@@ -1284,7 +1281,6 @@ const styles = StyleSheet.create({
   fireExpandAge: {
     ...typography.caption,
     color: colors.text.secondary,
-    fontWeight: '800',
   },
   fireExpandBars: {
     flex: 1,
@@ -1299,7 +1295,6 @@ const styles = StyleSheet.create({
   hireButtonText: {
     ...typography.label,
     color: colors.bg.elevated,
-    fontWeight: '800',
   },
   hireButtonDisabled: {
     backgroundColor: colors.bg.elevated,
@@ -1308,7 +1303,7 @@ const styles = StyleSheet.create({
   fireCandidateAvatar: {
     width: 38,
     height: 38,
-    borderRadius: 19,
+    borderRadius: 0,
     backgroundColor: colors.bg.elevated,
     alignItems: 'center',
     justifyContent: 'center',
@@ -1332,7 +1327,7 @@ const styles = StyleSheet.create({
   fireCandidateIcon: {
     width: 30,
     height: 30,
-    borderRadius: 15,
+    borderRadius: 0,
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: colors.bg.elevated,
@@ -1388,7 +1383,6 @@ const styles = StyleSheet.create({
     width: 28,
     textAlign: 'right',
     color: colors.text.primary,
-    fontWeight: '700',
   },
   statusGrid: {
     flexDirection: 'row',

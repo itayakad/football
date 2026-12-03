@@ -1,6 +1,6 @@
 import React from 'react';
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import { PixelIcon, PixelIconName } from './PixelIcon';
 
 import { TeamIdentity } from '../../api/types';
 import { teamArchetypeLabel } from '../../utils/teamArchetype';
@@ -35,17 +35,17 @@ export const OpponentPanel: React.FC<Props> = ({ week, totalWeeks, opponentName,
   </Pressable>
 );
 
-function TraitIcon({ icon, color }: { icon: keyof typeof Ionicons.glyphMap; color: string }) {
-  return <View style={styles.trait}><Ionicons name={icon} size={12} color={color} /></View>;
+function TraitIcon({ icon, color }: { icon: PixelIconName; color: string }) {
+  return <View style={styles.trait}><PixelIcon name={icon} size={12} color={color} /></View>;
 }
 
-function offenseIcon(identity: TeamIdentity['offense']): keyof typeof Ionicons.glyphMap {
+function offenseIcon(identity: TeamIdentity['offense']): PixelIconName {
   if (identity === 'RUN_HEAVY') return 'footsteps';
   if (identity === 'PASS_HEAVY' || identity === 'VERTICAL') return 'paper-plane';
   return 'git-branch';
 }
 
-function defenseIcon(identity: TeamIdentity['defense']): keyof typeof Ionicons.glyphMap {
+function defenseIcon(identity: TeamIdentity['defense']): PixelIconName {
   if (identity === 'PRESSURE') return 'flash';
   if (identity === 'MAN_HEAVY') return 'person';
   if (identity === 'ZONE_HEAVY') return 'grid';
@@ -61,7 +61,7 @@ function defenseColor(identity: TeamIdentity['defense']) {
 }
 
 const styles = StyleSheet.create({
-  panel: { width: '100%', aspectRatio: 1432 / 455, position: 'relative' },
+  panel: { width: '100%', aspectRatio: 126 / 40, position: 'relative' },
   panelArt: {
     ...StyleSheet.absoluteFillObject,
     width: '100%',

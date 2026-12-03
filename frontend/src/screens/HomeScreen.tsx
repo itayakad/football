@@ -28,9 +28,9 @@ export const HomeScreen: React.FC = () => {
   const navigation = useNavigation<NavigationProp<RootStackParamList>>();
   const { width: screenWidth, height: screenHeight } = useWindowDimensions();
   const contentWidth = Math.max(0, screenWidth - 24);
-  const logoSize = fitImage(contentWidth * 0.78, 1798 / 579, 500, 161);
-  const panelSize = fitImage(contentWidth * 0.86, 1432 / 455, 548, 174);
-  const busSize = fitImage(contentWidth * 0.86, 1247 / 442, 548, 194);
+  const logoSize = fitImage(contentWidth * 0.78, 60 / 21, 500, 161);
+  const panelSize = fitImage(contentWidth * 0.86, 126 / 40, 548, 174);
+  const busSize = fitImage(contentWidth * 0.86, 98 / 36, 548, 194);
   const menuWidth = Math.min(contentWidth * 0.87, 568);
 
   const { data: dashboard, isLoading, error, refetch } = useQuery({
@@ -76,7 +76,7 @@ export const HomeScreen: React.FC = () => {
 
           <PixelImageFrame
             source={pixelAssets.gameLogo}
-            aspectRatio={1798 / 579}
+            aspectRatio={60 / 21}
             style={[styles.gameLogo, logoSize]}
           />
 

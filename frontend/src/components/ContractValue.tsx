@@ -43,11 +43,9 @@ const styles = StyleSheet.create({
   text: {
     ...typography.caption,
     color: colors.text.primary,
-    fontWeight: '800',
   },
   compactText: {
     ...typography.caption,
     color: colors.text.secondary,
-    fontWeight: '800',
   },
 });

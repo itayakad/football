@@ -1,12 +1,12 @@
 import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import { PixelIcon, PixelIconName } from './pixel/PixelIcon';
 import { NavigationProp, useNavigation } from '@react-navigation/native';
 
-import { colors, radius, spacing, typography } from '../theme';
+import { colors, pixelFrame, pixelOutline, radius, spacing, typography } from '../theme';
 import { RootStackParamList } from '../navigation/types';
 
-type IconName = React.ComponentProps<typeof Ionicons>['name'];
+type IconName = PixelIconName;
 
 export interface ScreenHeaderIcon {
   name:  IconName;
@@ -30,7 +30,7 @@ export const ScreenHeader: React.FC<Props> = ({ label, title, icons, right, onTi
       onPress={() => navigation.navigate('Home')}
       style={({ pressed }) => [styles.homeButton, pressed && styles.homeButtonPressed]}
     >
-      <Ionicons name="home-outline" size={16} color={colors.text.primary} />
+      <PixelIcon name="home-outline" size={16} color={colors.text.primary} />
       <Text style={styles.homeButtonText}>Home</Text>
     </Pressable>
   );
@@ -44,7 +44,7 @@ export const ScreenHeader: React.FC<Props> = ({ label, title, icons, right, onTi
             <View style={styles.iconRow}>
               {icons.map((icon, i) => (
                 <View key={i} style={styles.iconCircle}>
-                  <Ionicons name={icon.name} size={14} color={icon.color} />
+                  <PixelIcon name={icon.name} size={14} color={icon.color} />
                 </View>
               ))}
             </View>
@@ -59,7 +59,7 @@ export const ScreenHeader: React.FC<Props> = ({ label, title, icons, right, onTi
           style={({ pressed }) => [styles.titleRow, pressed && styles.titleRowPressed]}
         >
           <Text style={styles.title} numberOfLines={1}>{title}</Text>
-          <Ionicons name="chevron-down" size={20} color={colors.text.secondary} />
+          <PixelIcon name="chevron-down" size={20} color={colors.text.secondary} />
         </Pressable>
       ) : (
         <Text style={styles.title} numberOfLines={1}>{title}</Text>
@@ -99,13 +99,11 @@ const styles = StyleSheet.create({
   iconCircle: {
     width:           22,
     height:          22,
-    borderRadius:    11,
     flexShrink:      0,
     alignItems:      'center',
     justifyContent:  'center',
     backgroundColor: colors.bg.surface,
-    borderWidth:     1,
-    borderColor:     colors.border,
+    ...pixelOutline,
   },
   homeButton: {
     minHeight:         34,
@@ -115,8 +113,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.sm,
     borderRadius:      radius.sm,
     backgroundColor:   colors.bg.surface,
-    borderWidth:       1,
-    borderColor:       colors.border,
+    ...pixelFrame,
   },
   homeButtonPressed: {
     backgroundColor: colors.bg.elevated,

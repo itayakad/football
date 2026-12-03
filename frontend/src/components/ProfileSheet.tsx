@@ -86,7 +86,7 @@ const styles = StyleSheet.create({
   avatar: {
     width: 64,
     height: 64,
-    borderRadius: 32,
+    borderRadius: 0,
     backgroundColor: colors.bg.surface,
     alignItems: 'center',
     justifyContent: 'center',
@@ -103,7 +103,8 @@ const styles = StyleSheet.create({
   },
   name: {
     ...typography.title,
-    fontSize: 22,
+    fontSize: 14,
+    fontFamily: 'PressStart2P',
   },
   actionNeutral: {
     paddingVertical: spacing.xs,
@@ -116,7 +117,6 @@ const styles = StyleSheet.create({
   actionNeutralText: {
     ...typography.caption,
     color: colors.text.primary,
-    fontWeight: '800',
   },
   actionDanger: {
     paddingVertical: spacing.xs,
@@ -127,6 +127,5 @@ const styles = StyleSheet.create({
   actionDangerText: {
     ...typography.caption,
     color: colors.bg.elevated,
-    fontWeight: '800',
   },
 });

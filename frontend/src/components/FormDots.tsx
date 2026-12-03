@@ -52,12 +52,12 @@ const styles = StyleSheet.create({
   dot: {
     width:        7,
     height:       7,
-    borderRadius: 4,
+    borderRadius: 0,
   },
   label: {
     ...typography.label,
-    fontSize:     11,
-    fontWeight:   '700',
+    fontSize:     8,
+    fontFamily: 'PressStart2P',
     marginLeft:   spacing.sm,
     letterSpacing: 0.5,
   },

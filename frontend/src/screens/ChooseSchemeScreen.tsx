@@ -2,7 +2,7 @@ import React from 'react';
 import { ActivityIndicator, Alert, AppState, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { NavigationProp, RouteProp, useFocusEffect, useNavigation, useRoute } from '@react-navigation/native';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Ionicons } from '@expo/vector-icons';
+import { PixelIcon, PixelIconName } from '../components/pixel/PixelIcon';
 
 import { api } from '../api/client';
 import { PlayCategory, PlayTemplate, RosterPlayer, RosterResponse, TeamScheme } from '../api/types';
@@ -386,7 +386,7 @@ export const ChooseSchemeScreen: React.FC = () => {
                 style={({ pressed }) => [styles.switchUnitButton, pressed && styles.switchUnitButtonPressed]}
                 hitSlop={6}
               >
-                <Ionicons name="swap-horizontal" size={14} color={colors.text.secondary} />
+                <PixelIcon name="swap-horizontal" size={14} color={colors.text.secondary} />
               </Pressable>
             </View>
             <Pressable
@@ -395,7 +395,7 @@ export const ChooseSchemeScreen: React.FC = () => {
               onPress={() => navigation.goBack()}
               style={({ pressed }) => [styles.homeButton, pressed && styles.homeButtonPressed]}
             >
-              <Ionicons name="home-outline" size={16} color={colors.text.primary} />
+              <PixelIcon name="home-outline" size={16} color={colors.text.primary} />
               <Text style={styles.homeButtonText}>Home</Text>
             </Pressable>
           </View>
@@ -443,7 +443,7 @@ export const ChooseSchemeScreen: React.FC = () => {
                 disabled={create.isPending}
                 style={[styles.tabButton, create.isPending && styles.tabButtonDisabled]}
               >
-                <Ionicons name="add" size={18} color={colors.text.secondary} />
+                <PixelIcon name="add" size={18} color={colors.text.secondary} />
               </Pressable>
               <Pressable
                 disabled={!canSetActive}
@@ -455,7 +455,7 @@ export const ChooseSchemeScreen: React.FC = () => {
                 }}
                 style={[styles.tabButton, !canSetActive && styles.tabButtonDisabled]}
               >
-                <Ionicons
+                <PixelIcon
                   name={active?.isDefault ? 'star' : 'star-outline'}
                   size={16}
                   color={active?.isDefault ? colors.success : canSetActive ? colors.success : colors.text.muted}
@@ -466,7 +466,7 @@ export const ChooseSchemeScreen: React.FC = () => {
                 onPress={() => active && remove.mutate(active)}
                 style={[styles.tabButton, (!active || active.isDefault) && styles.tabButtonDisabled]}
               >
-                <Ionicons name="trash-outline" size={16} color={active && !active.isDefault ? colors.danger : colors.text.muted} />
+                <PixelIcon name="trash-outline" size={16} color={active && !active.isDefault ? colors.danger : colors.text.muted} />
               </Pressable>
             </View>
           </View>
@@ -542,7 +542,7 @@ export const ChooseSchemeScreen: React.FC = () => {
                     onPress={() => setNameQuery('')}
                     style={styles.searchClear}
                   >
-                    <Ionicons name="close" size={16} color={colors.text.secondary} />
+                    <PixelIcon name="close" size={16} color={colors.text.secondary} />
                   </Pressable>
                 )}
               </View>
@@ -555,7 +555,7 @@ export const ChooseSchemeScreen: React.FC = () => {
                   onPress={() => setSortDir((prev) => (prev === 'desc' ? 'asc' : 'desc'))}
                   style={[styles.sortToggle, styles.sortToggleActive]}
                 >
-                  <Ionicons
+                  <PixelIcon
                     name={sortDir === 'desc' ? 'arrow-down' : 'arrow-up'}
                     size={12}
                     color={colors.bg.base}
@@ -901,7 +901,7 @@ const styles = StyleSheet.create({
   switchUnitButton: {
     width: 22,
     height: 22,
-    borderRadius: 11,
+    borderRadius: 0,
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: colors.bg.surface,
@@ -984,7 +984,8 @@ const styles = StyleSheet.create({
   tabButtonText: {
     ...typography.heading,
     color: colors.text.secondary,
-    fontSize: 16,
+    fontSize: 10,
+    fontFamily: 'PressStart2P',
   },
   tabButtonTextActive: {
     color: colors.bg.base,
@@ -994,7 +995,7 @@ const styles = StyleSheet.create({
     bottom: 3,
     width: 5,
     height: 5,
-    borderRadius: 3,
+    borderRadius: 0,
     backgroundColor: colors.success,
   },
   scrollContent: {
@@ -1037,11 +1038,9 @@ const styles = StyleSheet.create({
   },
   countReady: {
     color: colors.success,
-    fontWeight: '800',
   },
   countWarning: {
     color: colors.warn,
-    fontWeight: '800',
   },
   playList: {
     gap: spacing.sm,
@@ -1136,7 +1135,6 @@ const styles = StyleSheet.create({
   subButtonText: {
     ...typography.label,
     color: colors.bg.elevated,
-    fontWeight: '800',
   },
   subButtonCancel: {
     backgroundColor: colors.bg.surface,
@@ -1149,13 +1147,13 @@ const styles = StyleSheet.create({
   playName: {
     ...typography.caption,
     color: colors.text.primary,
-    fontWeight: '800',
-    fontSize: 13,
+    fontSize: 9,
+    fontFamily: 'PressStart2P',
     lineHeight: 16,
   },
   familyText: {
-    fontSize: 9,
-    fontWeight: '800',
+    fontSize: 7,
+    fontFamily: 'PressStart2P',
   },
   rowOvrBlock: {
     position: 'absolute',
@@ -1171,21 +1169,23 @@ const styles = StyleSheet.create({
   rowOvrText: {
     ...typography.heading,
     color: colors.accent.primary,
-    fontSize: 14,
+    fontSize: 9,
+    fontFamily: 'PressStart2P',
     lineHeight: 16,
   },
   rowOvrLabel: {
     ...typography.caption,
     color: colors.text.muted,
-    fontSize: 8,
-    fontWeight: '800',
+    fontSize: 7,
+    fontFamily: 'PressStart2P',
     lineHeight: 9,
   },
   slotText: {
     ...typography.caption,
     color: colors.text.muted,
     marginBottom: spacing.xs,
-    fontSize: 10,
+    fontSize: 8,
+    fontFamily: 'PressStart2P',
   },
   sketch: {
     height: 150,
@@ -1208,13 +1208,13 @@ const styles = StyleSheet.create({
     left: '48%',
     width: 12,
     height: 12,
-    borderRadius: 6,
+    borderRadius: 0,
     backgroundColor: colors.text.secondary,
   },
   sketchLane: {
     position: 'absolute',
     height: 4,
-    borderRadius: 2,
+    borderRadius: 0,
     transformOrigin: 'left center' as any,
   },
   playerChipRow: {
@@ -1236,7 +1236,7 @@ const styles = StyleSheet.create({
   playerIcon: {
     width: 28,
     height: 28,
-    borderRadius: 14,
+    borderRadius: 0,
     backgroundColor: colors.bg.elevated,
     alignItems: 'center',
     justifyContent: 'center',
@@ -1244,13 +1244,12 @@ const styles = StyleSheet.create({
   playerIconText: {
     ...typography.caption,
     color: colors.text.primary,
-    fontSize: 10,
-    fontWeight: '800',
+    fontSize: 8,
+    fontFamily: 'PressStart2P',
   },
   playerName: {
     ...typography.caption,
     color: colors.text.primary,
-    fontWeight: '700',
   },
   filterBlock: {
     gap: spacing.sm,
@@ -1270,7 +1269,7 @@ const styles = StyleSheet.create({
     right: spacing.sm,
     width: 24,
     height: 24,
-    borderRadius: 12,
+    borderRadius: 0,
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: colors.bg.elevated,
@@ -1297,12 +1296,11 @@ const styles = StyleSheet.create({
   categoryChipStripe: {
     width: 4,
     height: 14,
-    borderRadius: 2,
+    borderRadius: 0,
   },
   categoryChipText: {
     ...typography.caption,
     color: colors.text.secondary,
-    fontWeight: '700',
   },
   categoryChipTextActive: {
     color: colors.bg.base,
@@ -1325,7 +1323,6 @@ const styles = StyleSheet.create({
   sortToggleText: {
     ...typography.caption,
     color: colors.text.secondary,
-    fontWeight: '700',
   },
   sortToggleTextActive: {
     color: colors.bg.base,

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, ActivityIndicator, Modal, Pressable, ScrollView } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import { PixelIcon, PixelIconName } from '../components/pixel/PixelIcon';
 import { useQuery } from '@tanstack/react-query';
 
 import { ScreenContainer } from '../components/ScreenContainer';
@@ -13,7 +13,7 @@ import { DefensiveIdentity, LeagueStandingsResponse, LeaguesResponse, OffensiveI
 import { teamArchetypeLabel } from '../utils/teamArchetype';
 
 type StandingRow = LeagueStandingsResponse['standings'][number];
-type IoniconName = React.ComponentProps<typeof Ionicons>['name'];
+type IoniconName = PixelIconName;
 
 export const LeagueScreen: React.FC = () => {
   const userTeamId = useUserTeamId();
@@ -91,7 +91,7 @@ export const LeagueScreen: React.FC = () => {
                 <View style={styles.colRank}>
                   <Text style={[
                     typography.heading,
-                    { fontSize: 16 },
+                    { fontSize: 10, fontFamily: 'PressStart2P' },
                     isUser && { color: colors.accent.primary },
                   ]}>
                     {rank}
@@ -100,7 +100,7 @@ export const LeagueScreen: React.FC = () => {
                 <View style={styles.colTeam}>
                   <Text style={[
                     typography.body,
-                    isUser && { color: colors.accent.primary, fontWeight: '700' },
+                    isUser && { color: colors.accent.primary, },
                   ]} numberOfLines={1}>
                     {row.teamName}
                   </Text>
@@ -168,7 +168,7 @@ const LeaguePicker: React.FC<{
           <View style={styles.pickerHeader}>
             <Text style={typography.label}>Switch League</Text>
             <Pressable onPress={onClose} style={styles.pickerClose}>
-              <Ionicons name="close" size={18} color={colors.text.secondary} />
+              <PixelIcon name="close" size={18} color={colors.text.secondary} />
             </Pressable>
           </View>
 
@@ -189,7 +189,7 @@ const LeaguePicker: React.FC<{
                   <View style={styles.pickerNameCol}>
                     <Text style={[
                       typography.body,
-                      { fontWeight: '800' },
+                      { },
                       isActive && { color: colors.accent.primary },
                     ]} numberOfLines={1}>
                       {league.name}
@@ -199,7 +199,7 @@ const LeaguePicker: React.FC<{
                     )}
                   </View>
                   {isActive && (
-                    <Ionicons name="checkmark" size={18} color={colors.accent.primary} />
+                    <PixelIcon name="checkmark" size={18} color={colors.accent.primary} />
                   )}
                 </Pressable>
               );
@@ -285,7 +285,7 @@ const BracketCell: React.FC<{
           key={row.teamId}
           style={[
             styles.bracketCellTeam,
-            isUser && { color: colors.accent.primary, fontWeight: '800' },
+            isUser && { color: colors.accent.primary, },
           ]}
           numberOfLines={1}
         >
@@ -330,13 +330,13 @@ const TeamExpandPanel: React.FC<{
     ]}>
       <View style={styles.identityRow}>
         <View style={[styles.identityChip, { backgroundColor: withAlpha(offColor, 0.18) }]}>
-          <Ionicons name={offensiveIdentityIcon(team.identity.offense)} size={14} color={offColor} />
+          <PixelIcon name={offensiveIdentityIcon(team.identity.offense)} size={14} color={offColor} />
           <Text style={[styles.identityChipLabel, { color: offColor }]}>
             {offensiveIdentityLabel(team.identity.offense)}
           </Text>
         </View>
         <View style={[styles.identityChip, { backgroundColor: withAlpha(defColor, 0.18) }]}>
-          <Ionicons name={defensiveIdentityIcon(team.identity.defense)} size={14} color={defColor} />
+          <PixelIcon name={defensiveIdentityIcon(team.identity.defense)} size={14} color={defColor} />
           <Text style={[styles.identityChipLabel, { color: defColor }]}>
             {defensiveIdentityLabel(team.identity.defense)}
           </Text>
@@ -481,7 +481,7 @@ const styles = StyleSheet.create({
   legendSwatch: {
     width:        12,
     height:       12,
-    borderRadius: 3,
+    borderRadius: 0,
   },
   expandPanel: {
     backgroundColor:   colors.bg.surface,
@@ -514,14 +514,13 @@ const styles = StyleSheet.create({
   },
   identityChipLabel: {
     ...typography.caption,
-    fontWeight: '800',
-    fontSize:   11,
+    fontSize:   8,
+    fontFamily: 'PressStart2P',
   },
   identitySpacer: { flex: 1 },
   archetypeLabel: {
     ...typography.label,
     color:        colors.text.primary,
-    fontWeight:   '800',
     textTransform: 'uppercase',
     letterSpacing: 0.6,
   },
@@ -548,7 +547,6 @@ const styles = StyleSheet.create({
     ...typography.label,
     width:      36,
     color:      colors.accent.primary,
-    fontWeight: '800',
   },
   playerName: {
     flex: 1,
@@ -567,7 +565,6 @@ const styles = StyleSheet.create({
   tradeButtonText: {
     ...typography.label,
     color:      colors.bg.elevated,
-    fontWeight: '800',
   },
   bracket: {
     flexDirection: 'row',
@@ -631,19 +628,21 @@ const styles = StyleSheet.create({
   bracketCellLabel: {
     ...typography.label,
     color:    colors.text.muted,
-    fontSize: 9,
+    fontSize: 7,
+    fontFamily: 'PressStart2P',
   },
   bracketCellTeam: {
     ...typography.body,
-    fontSize:   13,
-    fontWeight: '600',
+    fontSize:   9,
+    fontFamily: 'PressStart2P',
     color:      colors.text.primary,
   },
   bracketCellSubtitle: {
     ...typography.caption,
     color:     colors.text.muted,
     fontStyle: 'italic',
-    fontSize:  10,
+    fontSize:  8,
+    fontFamily: 'PressStart2P',
   },
   pickerBackdrop: {
     flex:            1,
@@ -666,7 +665,7 @@ const styles = StyleSheet.create({
   pickerClose: {
     width:           32,
     height:          32,
-    borderRadius:    16,
+    borderRadius:    0,
     backgroundColor: colors.bg.surface,
     alignItems:      'center',
     justifyContent:  'center',
@@ -689,7 +688,6 @@ const styles = StyleSheet.create({
     ...typography.label,
     width:      32,
     color:      colors.text.secondary,
-    fontWeight: '800',
   },
   pickerNameCol: {
     flex: 1,
@@ -698,8 +696,8 @@ const styles = StyleSheet.create({
   pickerHomeTag: {
     ...typography.caption,
     color:         colors.accent.primary,
-    fontWeight:    '800',
     letterSpacing: 0.8,
-    fontSize:      10,
+    fontSize:      8,
+    fontFamily: 'PressStart2P',
   },
 });

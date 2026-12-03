@@ -116,7 +116,7 @@ function PlayoffMatchRow({ match, userTeamId }: { match: PlayoffMatchOutcome; us
         <Text style={[
           typography.body,
           { color: homeWon ? colors.text.primary : colors.text.muted },
-          userIsHome && { color: colors.accent.primary, fontWeight: '800' },
+          userIsHome && { color: colors.accent.primary, },
         ]} numberOfLines={1}>
           ({match.homeSeed}) {match.homeTeamName}
         </Text>
@@ -131,7 +131,7 @@ function PlayoffMatchRow({ match, userTeamId }: { match: PlayoffMatchOutcome; us
         <Text style={[
           typography.body,
           { color: !homeWon ? colors.text.primary : colors.text.muted },
-          userIsAway && { color: colors.accent.primary, fontWeight: '800' },
+          userIsAway && { color: colors.accent.primary, },
         ]} numberOfLines={1}>
           ({match.awaySeed}) {match.awayTeamName}
         </Text>

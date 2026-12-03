@@ -90,8 +90,8 @@ const styles = StyleSheet.create({
     alignSelf:         'flex-start',
   },
   text: {
-    fontSize:      11,
-    fontWeight:    '700',
+    fontSize:      8,
+    fontFamily: 'PressStart2P',
     letterSpacing: 0.6,
   },
 });
