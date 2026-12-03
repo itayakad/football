@@ -65,17 +65,24 @@ if [[ $START_BACKEND -eq 0 && $START_FRONTEND -eq 0 ]]; then
   exit 1
 fi
 
+# Fresh clones have no dependencies or database config; fail clearly instead of
+# letting a tmux pane die before its error can be read.
+if [[ $START_BACKEND -eq 1 && ! -f "$ROOT_DIR/backend/.env" ]]; then
+  printf '%s\n' 'backend/.env is missing. Create it with a DATABASE_URL, for example:'
+  printf '%s\n' '  DATABASE_URL="postgresql://postgres:postgres@localhost:5432/football_manager"'
+  exit 1
+fi
+for app in backend frontend; do
+  if [[ ( $app == backend && $START_BACKEND -eq 1 ) || ( $app == frontend && $START_FRONTEND -eq 1 ) ]] \
+    && [[ ! -d "$ROOT_DIR/$app/node_modules" ]]; then
+    printf 'Installing %s dependencies...\n' "$app"
+    (cd "$ROOT_DIR/$app" && npm install) || exit 1
+  fi
+done
+
 if tmux has-session -t "$SESSION_NAME" 2>/dev/null; then
   tmux kill-session -t "$SESSION_NAME"
 fi
-
-cleanup() {
-  if tmux has-session -t "$SESSION_NAME" 2>/dev/null; then
-    tmux kill-session -t "$SESSION_NAME"
-  fi
-}
-
-trap 'cleanup' INT TERM EXIT
 
 if [[ $START_BACKEND -eq 1 ]]; then
   kill_port "$BACKEND_PORT"
@@ -89,31 +96,27 @@ BACKEND_COMMAND=$(printf 'cd %q && npm run db:deploy && npm run build && npm run
   'Seed complete. Starting backend API...\n')
 FRONTEND_COMMAND=$(printf 'cd %q && npm start' "$ROOT_DIR/frontend")
 
+# Run a pane command, and if it exits keep the pane open so its output stays readable.
+wrap() {
+  printf '%s; status=$?; printf "\\n[exited with status %%s] press Enter to close" "$status"; read -r _' "$1"
+}
+
 if [[ $START_BACKEND -eq 1 && $START_FRONTEND -eq 1 ]]; then
-  tmux new-session -d -s "$SESSION_NAME" -n app "$BACKEND_COMMAND"
-  tmux set-hook -g pane-exited "run-shell 'tmux kill-session -t $SESSION_NAME'"
-  tmux set-hook -g pane-died "run-shell 'tmux kill-session -t $SESSION_NAME'"
-  tmux set-option -g mouse on
-  tmux set-window-option -t "$SESSION_NAME:app" history-limit 10000
-  tmux set-window-option -t "$SESSION_NAME:app" remain-on-exit off
-  tmux split-window -h -t "$SESSION_NAME:app" "$FRONTEND_COMMAND"
+  tmux new-session -d -s "$SESSION_NAME" -n app "$(wrap "$BACKEND_COMMAND")"
+  tmux split-window -h -t "$SESSION_NAME:app" "$(wrap "$FRONTEND_COMMAND")"
   tmux select-layout -t "$SESSION_NAME:app" even-horizontal
-  tmux select-pane -t "$SESSION_NAME:app.0"
-  tmux attach-session -t "$SESSION_NAME" || true
+  tmux select-pane -t "$SESSION_NAME:app.1"
 elif [[ $START_BACKEND -eq 1 ]]; then
-  tmux new-session -d -s "$SESSION_NAME" -n backend "$BACKEND_COMMAND"
-  tmux set-hook -g pane-exited "run-shell 'tmux kill-session -t $SESSION_NAME'"
-  tmux set-hook -g pane-died "run-shell 'tmux kill-session -t $SESSION_NAME'"
-  tmux set-option -g mouse on
-  tmux set-window-option -t "$SESSION_NAME:backend" history-limit 10000
-  tmux set-window-option -t "$SESSION_NAME:backend" remain-on-exit off
-  tmux attach-session -t "$SESSION_NAME" || true
+  tmux new-session -d -s "$SESSION_NAME" -n backend "$(wrap "$BACKEND_COMMAND")"
 else
-  tmux new-session -d -s "$SESSION_NAME" -n frontend "$FRONTEND_COMMAND"
-  tmux set-hook -g pane-exited "run-shell 'tmux kill-session -t $SESSION_NAME'"
-  tmux set-hook -g pane-died "run-shell 'tmux kill-session -t $SESSION_NAME'"
-  tmux set-option -g mouse on
-  tmux set-window-option -t "$SESSION_NAME:frontend" history-limit 10000
-  tmux set-window-option -t "$SESSION_NAME:frontend" remain-on-exit off
-  tmux attach-session -t "$SESSION_NAME" || true
+  tmux new-session -d -s "$SESSION_NAME" -n frontend "$(wrap "$FRONTEND_COMMAND")"
+fi
+# Session-scoped options only: never change the user's global tmux config.
+tmux set-option -t "$SESSION_NAME" mouse on
+tmux set-option -t "$SESSION_NAME" history-limit 10000
+
+if [[ -n "${TMUX:-}" ]]; then
+  tmux switch-client -t "$SESSION_NAME"
+else
+  tmux attach-session -t "$SESSION_NAME"
 fi
